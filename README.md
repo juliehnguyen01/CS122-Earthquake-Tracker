@@ -1,41 +1,116 @@
-**CS 122 Final Project — Global Earthquake Tracker & Analyzer**
+
+# CS 122 Final Project — Global Earthquake Tracker & Analyzer
 
 ## Authors
-- Julie Nguyen — Author #1 (Data Collection and Storage)
-- Vishal Kumar — Author #2 (Data Analysis and Visualization)
 
-**Project Description:**
+- Julie Nguyen — Author #1 (Home Page, Data Collection and Storage)
+- Vishal Kumar — Author #2 (Analysis Page, Data Analysis and Visualization)
 
-For this project assignment, we have decided to create a Global Earthquake Tracker and Analyzer developed using Python. Moreover, this program will enable users to explore earthquake activity around the world. Users will have the ability to select different locations, specific date ranges, and earthquake magnitudes to retrieve information from the internet. The program will additionally analyze the collected data and showcase earthquake patterns through visualizations such as graphs and statistical calculations. Our end goal is to create a simple yet interactive application to help users better understand earthquake activity worldwide.
+## Project Description
 
-**Project Outline / Plan**
+For this project assignment, we developed a Global Earthquake Tracker and Analyzer using Python. This program enables users to explore earthquake activity around the world. Users have the ability to select different locations, specific date ranges, and earthquake magnitudes to retrieve information from the internet.
 
-1) Interface Plan
+The program additionally analyzes the collected data and showcases earthquake patterns through visualizations such as graphs and statistical calculations. Our end goal is to provide a simple yet interactive application to help users better understand earthquake activity worldwide.
 
-- Develop a graphical user interface (GUI) using Python's Tkinter library.
-- Add at least 10 interactive features, including buttons, dropdown menus, and text input fields.
-- Design at least two separate windows: a home page and an analysis page.
-- Allow users to filter earthquake data by region, date, and magnitude.
-- Present earthquake statistics and visualizations based on the user's selected filters.
+## Project Components
 
-2) Data Collection and Storage Plan (Author #1 - Julie Nguyen)
-- Retrieve earthquake data online using the USGS Earthquake API.
-- Gather details about earthquakes, including dates, locations, magnitudes, depths, and coordinates.
-- Use Python's csv library to organize and save the collected data into CSV files.
-- Utilize Python's requests library to access and download earthquake information.
-- Save the CSV files locally for future data analysis and visualization.
-- Data Source: https://earthquake.usgs.gov/fdsnws/event/1/
+### 1. User Interface
 
-3) Data Analysis and Visualization Plan (Author #2 - Vishal Kumar)
+- Developed a graphical user interface (GUI) using Python's Tkinter library.
+- Created two separate windows: a home page and an analysis page.
+- Implemented buttons, dropdown menus, and text input fields.
+- Allows users to filter earthquake data by region, date, and magnitude.
+- Provides earthquake statistics and visualizations based on retrieved data.
+- Implemented input validation and error handling.
 
-- Use Python's pandas library to read and analyze the earthquake CSV data.
-- Filter earthquake records by location, date range, and magnitude.
-- Calculate statistics such as the total number of earthquakes, average magnitude, maximum magnitude, and average depth.
-- Use NumPy to help perform numerical calculations on the earthquake data.
-- Create graphs and visualizations using Matplotlib to show earthquake activity and magnitude patterns.
-- Display the calculated statistics and visualizations in the application's analysis page.
+### 2. Data Collection and Storage (Author #1 - Julie Nguyen)
 
-**Future Improvements**
-- Implement an interactive map to help users visualize earthquake locations.
-- Add a feature that allows users to compare earthquake activity across different regions.
-- Expand filtering options and provide additional data visualizations to improve the user experience.
+- Integrated the USGS Earthquake API to retrieve real-world earthquake data.
+- Used Python's Requests library to send API requests.
+- Implemented geographical filtering using latitude and longitude boundaries.
+- Retrieves up to 100 earthquake records per search.
+- Collects six attributes: date, location, magnitude, depth, latitude, and longitude.
+- Used Python's CSV library to organize and store earthquake data.
+- Automatically updates the CSV file after each successful search.
+
+Data Source: https://earthquake.usgs.gov/fdsnws/event/1/
+
+### 3. Data Analysis and Visualization (Author #2 - Vishal Kumar)
+
+- Used Python's Pandas library to read and analyze earthquake CSV data.
+- Used NumPy to perform numerical and statistical calculations.
+- Calculates the total number of earthquakes, average magnitude, maximum magnitude, and average depth.
+- Created graphs using Matplotlib to visualize earthquake activity and magnitude distributions.
+- Displays calculated statistics and visualizations on the application's analysis page.
+
+## Technologies Used
+
+- Python
+- Tkinter
+- Requests
+- CSV
+- Pandas
+- NumPy
+- Matplotlib
+- USGS Earthquake API
+- Git and GitHub
+
+## Installation Instructions
+
+### Prerequisites
+
+- Git
+- Anaconda or Miniconda
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/juliehnguyen01/CS122-Earthquake-Tracker.git
+```
+
+### Step 2: Navigate to the project folder
+
+```bash
+cd CS122-Earthquake-Tracker
+```
+
+### Step 3: Create a Conda environment
+
+```bash
+conda create -n earthquake_tracker python=3.13
+```
+
+### Step 4: Activate the environment
+
+```bash
+conda activate earthquake_tracker
+```
+
+### Step 5: Install the required libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+If Tkinter is unavailable, run:
+
+```bash
+conda install tk
+```
+
+### Step 6: Run the application
+
+```bash
+python main.py
+```
+
+## How to Use the Application
+
+1. Launch the application.
+2. Enter a minimum earthquake magnitude between 0 and 10.
+3. Enter a start date and end date using the YYYY-MM-DD format.
+4. Select a geographical region from the dropdown menu.
+5. Click "Search Earthquakes" to retrieve earthquake data.
+6. Click "OK" after receiving the successful search notification.
+7. Click "View Earthquake Analysis" to view statistics and visualizations.
+8. Click "Reset Filters" to restore the default search settings.
